@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYDR*GS - Carrito de Compras</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/carrito.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Barra superior fija -->
+  <header class="fixed-top-bar">
+    <div class="top-bar-container">
+      <!-- Botón volver -->
+      <a href="home.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Volver</span>
+      </a>
+      
+      <!-- Título -->
+      <div class="page-title">
+        <i class="fas fa-shopping-cart title-icon"></i>
+        <h1 class="title-text">CARRITO</h1>
+      </div>
+      
+      <!-- Iconos -->
+      <div class="top-icons">
+        <a href="perfil.html" class="top-icon user-icon" title="Mi Perfil">
+          <i class="fas fa-user-circle"></i>
+          <span class="icon-label">Perfil</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Espacio para la barra fija -->
+  <div class="header-spacer"></div>
+  
+  <!-- Contenido principal -->
+  <main class="cart-main">
+    <div class="cart-container">
+      
+      <!-- Carrito vacío (mostrado solo si no hay productos) -->
+      <div class="empty-cart" id="emptyCart" style="display: none;">
+        <div class="empty-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega productos desde nuestra tienda</p>
+        <a href="home.html" class="btn-primary">
+          <i class="fas fa-store"></i>
+          Ir a la tienda
+        </a>
+      </div>
+      
+      <!-- Lista de productos en el carrito -->
+      <div class="cart-items" id="cartItems">
+        <!-- Los items se cargarán aquí dinámicamente -->
+      </div>
+      
+      <!-- Resumen del carrito -->
+      <div class="cart-summary" id="cartSummary">
+        <h2 class="summary-title">
+          <i class="fas fa-receipt"></i>
+          Resumen del Pedido
+        </h2>
+        
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">€0.00</span>
+        </div>
+        
+        <div class="summary-row">
+          <span>Envío:</span>
+          <span id="shipping">€5.99</span>
+        </div>
+        
+        <div class="summary-row">
+          <span>Descuento:</span>
+          <span id="discount" class="discount-text">-€0.00</span>
+        </div>
+        
+        <div class="summary-divider"></div>
+        
+        <div class="summary-row total-row">
+          <span>Total:</span>
+          <span id="total">€0.00</span>
+        </div>
+        
+        <button class="checkout-btn" id="checkoutBtn">
+          <i class="fas fa-credit-card"></i>
+          Proceder al Pago
+        </button>
+        
+        <button class="clear-cart-btn" id="clearCartBtn">
+          <i class="fas fa-trash-alt"></i>
+          Vaciar Carrito
+        </button>
+      </div>
+      
+    </div>
+  </main>
+  
+  <!-- Template de producto en carrito -->
+  <template id="cartItemTemplate">
+    <div class="cart-item" data-id="">
+      <div class="item-image">
+        <img src="" alt="">
+      </div>
+      
+      <div class="item-details">
+        <h3 class="item-name"></h3>
+        <p class="item-price">€<span class="price-value"></span></p>
+      </div>
+      
+      <div class="item-quantity">
+        <button class="quantity-btn minus-btn" data-id="">
+          <i class="fas fa-minus"></i>
+        </button>
+        <input type="number" 
+               class="quantity-input" 
+               value="1" 
+               min="1" 
+               max="99"
+               data-id=""
+               readonly>
+        <button class="quantity-btn plus-btn" data-id="">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+      
+      <div class="item-total">
+        <span class="total-label">Total:</span>
+        <span class="total-price">€<span class="total-value"></span></span>
+      </div>
+      
+      <button class="remove-btn" data-id="">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </template>
+  
+  <!-- Scripts -->
+  <script type="module" src="js/carrito.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

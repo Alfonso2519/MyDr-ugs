@@ -1,0 +1,474 @@
+/* ============================================
+   PÁGINA DE DETALLES DEL PRODUCTO
+   Diseño Cyberpunk Elegante
+   ============================================ */
+
+:root {
+  --neon-blue: #00ffff;
+  --neon-pink: #ff00aa;
+  --neon-purple: #9d00ff;
+  --neon-green: #00ff88;
+  --dark-bg: #0a0a0f;
+  --dark-card: rgba(25, 25, 35, 0.95);
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a15 0%, #141428 100%);
+  color: white;
+  min-height: 100vh;
+  font-family: 'Roboto Mono', monospace;
+  margin: 0;
+  padding: 0;
+  padding-top: 100px;
+}
+
+/* Barra superior */
+.fixed-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 15, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.top-bar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid var(--neon-blue);
+  border-radius: 6px;
+  color: var(--neon-blue);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-icon {
+  font-size: 1.5rem;
+  color: var(--neon-blue);
+}
+
+.title-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+.top-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.top-icon {
+  position: relative;
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.top-icon:hover {
+  color: var(--neon-pink);
+  transform: scale(1.1);
+}
+
+.cart-icon-container {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--neon-pink);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Contenedor principal */
+.product-detail-main {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-detail-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Sección Hero */
+.product-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  background: var(--dark-card);
+  padding: 40px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.product-image-large {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image-large img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 15px;
+  border: 3px solid var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.image-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.2) 0%, transparent 70%);
+  z-index: 1;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.product-basic-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.product-subtitle {
+  font-size: 1.2rem;
+  color: var(--neon-green);
+  margin: 0;
+  font-weight: 500;
+}
+
+.product-price-section {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.price-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.price-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.price-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--neon-green);
+}
+
+.rating-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 1.2rem;
+}
+
+.reviews-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.quantity-selector-detail {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.quantity-selector-detail label {
+  font-size: 1rem;
+  color: var(--neon-blue);
+  font-weight: 500;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.quantity-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: var(--neon-blue);
+  color: #0a0a0f;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.quantity-btn:hover {
+  background: var(--neon-pink);
+  box-shadow: 0 0 15px rgba(255, 0, 170, 0.5);
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 8px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 6px;
+  color: white;
+  font-size: 1.1rem;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.add-to-cart-btn-detail,
+.buy-now-btn-detail {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.add-to-cart-btn-detail {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+}
+
+.add-to-cart-btn-detail:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 255, 255, 0.5);
+}
+
+.buy-now-btn-detail {
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 0, 170, 0.3);
+}
+
+.buy-now-btn-detail:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 0, 170, 0.5);
+}
+
+/* Información detallada */
+.product-detailed-info {
+  display: grid;
+  gap: 25px;
+}
+
+.info-section {
+  background: var(--dark-card);
+  padding: 30px;
+  border-radius: 12px;
+  border-left: 4px solid var(--neon-blue);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.info-section:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 25px rgba(0, 255, 255, 0.2);
+}
+
+.info-section.highlight {
+  border-left-color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.info-section.warning {
+  border-left-color: #ff9800;
+  background: rgba(255, 152, 0, 0.05);
+}
+
+.info-section.important {
+  border-left-color: var(--neon-pink);
+  background: rgba(255, 0, 170, 0.05);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.section-header i {
+  font-size: 1.5rem;
+  color: var(--neon-blue);
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--neon-blue);
+  font-weight: 600;
+}
+
+.info-section.highlight .section-header i,
+.info-section.highlight .section-header h2 {
+  color: var(--neon-green);
+}
+
+.info-section.warning .section-header i,
+.info-section.warning .section-header h2 {
+  color: #ff9800;
+}
+
+.info-section.important .section-header i,
+.info-section.important .section-header h2 {
+  color: var(--neon-pink);
+}
+
+.section-content {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.section-content p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .product-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .product-image-large img {
+    max-width: 300px;
+  }
+  
+  .product-title {
+    font-size: 2rem;
+  }
+  
+  .price-value {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-hero {
+    padding: 20px;
+  }
+  
+  .product-title {
+    font-size: 1.8rem;
+  }
+  
+  .product-price-section {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .action-buttons {
+    width: 100%;
+  }
+  
+  .quantity-selector-detail {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .info-section {
+    padding: 20px;
+  }
+}

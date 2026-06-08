@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYDR*GS - Checkout</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/checkout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Barra superior fija -->
+  <header class="fixed-top-bar">
+    <div class="top-bar-container">
+      <!-- Botón volver -->
+      <a href="carrito.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Volver al carrito</span>
+      </a>
+      
+      <!-- Título -->
+      <div class="page-title">
+        <i class="fas fa-credit-card title-icon"></i>
+        <h1 class="title-text">CHECKOUT</h1>
+      </div>
+      
+      <!-- Iconos -->
+      <div class="top-icons">
+        <a href="perfil.html" class="top-icon user-icon" title="Mi Perfil">
+          <i class="fas fa-user-circle"></i>
+          <span class="icon-label">Perfil</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Espacio para la barra fija -->
+  <div class="header-spacer"></div>
+  
+  <!-- Contenido principal -->
+  <main class="checkout-main">
+    <div class="checkout-container">
+      
+      <!-- Columna izquierda - Información de envío -->
+      <div class="checkout-left">
+        
+        <!-- Información de envío -->
+        <div class="checkout-section">
+          <h2 class="section-title">
+            <i class="fas fa-shipping-fast"></i>
+            Información de Envío
+          </h2>
+          
+          <div class="info-display" id="shippingInfo">
+            <div class="info-item">
+              <span class="info-label">Nombre:</span>
+              <span class="info-value" id="displayName">Cargando...</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Email:</span>
+              <span class="info-value" id="displayEmail">Cargando...</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Teléfono:</span>
+              <span class="info-value" id="displayPhone">Cargando...</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Dirección:</span>
+              <span class="info-value" id="displayAddress">Cargando...</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Ciudad:</span>
+              <span class="info-value" id="displayCity">Cargando...</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Método de pago -->
+        <div class="checkout-section">
+          <h2 class="section-title">
+            <i class="fas fa-credit-card"></i>
+            Método de Pago
+          </h2>
+          
+          <div class="payment-methods">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" checked>
+              <div class="option-content">
+                <i class="fas fa-credit-card"></i>
+                <span>Tarjeta de Crédito/Débito</span>
+              </div>
+            </label>
+            
+            <label class="payment-option">
+              <input type="radio" name="payment" value="paypal">
+              <div class="option-content">
+                <i class="fab fa-paypal"></i>
+                <span>PayPal</span>
+              </div>
+            </label>
+            
+            <label class="payment-option">
+              <input type="radio" name="payment" value="transfer">
+              <div class="option-content">
+                <i class="fas fa-university"></i>
+                <span>Transferencia Bancaria</span>
+              </div>
+            </label>
+          </div>
+          
+          <!-- Formulario de tarjeta (simulado) -->
+          <div class="card-form" id="cardForm">
+            <div class="form-group">
+              <label>Número de Tarjeta</label>
+              <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber">
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label>Fecha de Vencimiento</label>
+                <input type="text" placeholder="MM/YY" maxlength="5" id="cardExpiry">
+              </div>
+              
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" placeholder="123" maxlength="3" id="cardCVV">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Nombre en la Tarjeta</label>
+              <input type="text" placeholder="JUAN PEREZ" id="cardName">
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Columna derecha - Resumen del pedido -->
+      <div class="checkout-right">
+        
+        <!-- Resumen de productos -->
+        <div class="order-summary">
+          <h2 class="summary-title">
+            <i class="fas fa-shopping-bag"></i>
+            Resumen del Pedido
+          </h2>
+          
+          <!-- Lista de productos -->
+          <div class="products-list" id="orderProducts">
+            <!-- Los productos se cargarán aquí -->
+          </div>
+          
+          <!-- Totales -->
+          <div class="order-totals">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span id="orderSubtotal">€0.00</span>
+            </div>
+            
+            <div class="total-row">
+              <span>Envío:</span>
+              <span id="orderShipping">€5.99</span>
+            </div>
+            
+            <div class="total-row discount-row">
+              <span>Descuento:</span>
+              <span id="orderDiscount">-€0.00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="total-row final-total">
+              <span>Total:</span>
+              <span id="orderTotal">€0.00</span>
+            </div>
+          </div>
+          
+          <!-- Botón de pago -->
+          <button class="pay-button" id="payButton">
+            <i class="fas fa-lock"></i>
+            <span>Realizar Pago Seguro</span>
+          </button>
+          
+          <div class="security-badges">
+            <i class="fas fa-shield-alt"></i>
+            <span>Pago 100% seguro y encriptado</span>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+  </main>
+  
+  <!-- Modal de éxito -->
+  <div class="success-modal" id="successModal">
+    <div class="success-content">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>¡Pago Exitoso!</h2>
+      <p>Tu pedido ha sido procesado correctamente</p>
+      <div class="order-number">
+        Número de Orden: <span id="orderNumber">#0000</span>
+      </div>
+      <p class="email-sent">
+        <i class="fas fa-envelope"></i>
+        Se ha enviado un recibo a tu correo electrónico
+      </p>
+      <button class="continue-btn" onclick="window.location.href='home.html'">
+        <i class="fas fa-home"></i>
+        Volver a la Tienda
+      </button>
+    </div>
+  </div>
+  
+  <!-- Template de producto -->
+  <template id="productTemplate">
+    <div class="order-item">
+      <img src="" alt="" class="item-image">
+      <div class="item-info">
+        <h4 class="item-name"></h4>
+        <p class="item-quantity">Cantidad: <span></span></p>
+      </div>
+      <div class="item-price"></div>
+    </div>
+  </template>
+  
+  <!-- Scripts -->
+  <script type="module" src="js/checkout.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+  // Inicializar EmailJS con tu Public Key
+  emailjs.init("kFu5F-P9qYOIJla0Z"); // ← REEMPLAZA CON TU PUBLIC KEY
+</script>
+</body>
+</html>

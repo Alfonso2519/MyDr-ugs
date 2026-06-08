@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalles del Producto - MYDR*GS</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/producto-detalle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Barra superior fija -->
+  <header class="fixed-top-bar">
+    <div class="top-bar-container">
+      <!-- Botón de regreso -->
+      <a href="home.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Volver</span>
+      </a>
+      
+      <!-- Nombre de la página -->
+      <div class="page-title">
+        <i class="fas fa-info-circle title-icon"></i>
+        <h1 class="title-text">Información del Producto</h1>
+      </div>
+      
+      <!-- Iconos de usuario y carrito -->
+      <div class="top-icons">
+        <a href="perfil.html" class="top-icon user-icon" title="Mi Perfil">
+          <i class="fas fa-user-circle"></i>
+        </a>
+        
+        <div class="top-icon cart-icon-container" title="Carrito de Compras">
+          <a href="carrito.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartHeaderCount">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Contenido principal -->
+  <main class="product-detail-main">
+    <div class="product-detail-container">
+      
+      <!-- Sección superior: Imagen y datos básicos -->
+      <div class="product-hero">
+        <div class="product-image-large">
+          <img src="" alt="" id="productImage">
+          <div class="image-glow"></div>
+        </div>
+        
+        <div class="product-basic-info">
+          <h1 class="product-title" id="productName"></h1>
+          <p class="product-subtitle" id="productCompound"></p>
+          
+          <div class="product-price-section">
+            <div class="price-box">
+              <span class="price-label">Precio:</span>
+              <span class="price-value" id="productPrice">€0.00</span>
+            </div>
+            <div class="rating-box">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="reviews-text" id="productReviews">(0 reseñas)</span>
+            </div>
+          </div>
+          
+          <!-- Botones de acción -->
+          <div class="action-buttons">
+            <div class="quantity-selector-detail">
+              <label>Cantidad:</label>
+              <div class="quantity-controls">
+                <button class="quantity-btn minus-btn" id="minusBtn">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" class="quantity-input" value="1" min="1" max="99" id="quantityInput">
+                <button class="quantity-btn plus-btn" id="plusBtn">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            
+            <button class="add-to-cart-btn-detail" id="addToCartBtn">
+              <i class="fas fa-cart-plus"></i>
+              <span>Agregar al carrito</span>
+            </button>
+            
+            <button class="buy-now-btn-detail" id="buyNowBtn">
+              <i class="fas fa-bolt"></i>
+              <span>Comprar ahora</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Información detallada -->
+      <div class="product-detailed-info">
+        
+        <!-- Historia -->
+        <div class="info-section">
+          <div class="section-header">
+            <i class="fas fa-book-open"></i>
+            <h2>Historia</h2>
+          </div>
+          <div class="section-content" id="productHistory">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Clase Química -->
+        <div class="info-section">
+          <div class="section-header">
+            <i class="fas fa-flask"></i>
+            <h2>Clase Química</h2>
+          </div>
+          <div class="section-content" id="productChemicalClass">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Mecanismo de Acción -->
+        <div class="info-section">
+          <div class="section-header">
+            <i class="fas fa-brain"></i>
+            <h2>Mecanismo de Acción</h2>
+          </div>
+          <div class="section-content" id="productMechanism">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Uso Más Común -->
+        <div class="info-section">
+          <div class="section-header">
+            <i class="fas fa-user-check"></i>
+            <h2>Uso Más Común</h2>
+          </div>
+          <div class="section-content" id="productUse">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Efectos Principales -->
+        <div class="info-section highlight">
+          <div class="section-header">
+            <i class="fas fa-star"></i>
+            <h2>Efectos Principales</h2>
+          </div>
+          <div class="section-content" id="productEffects">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Efectos Secundarios -->
+        <div class="info-section warning">
+          <div class="section-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>Efectos Secundarios</h2>
+          </div>
+          <div class="section-content" id="productSideEffects">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Duración -->
+        <div class="info-section">
+          <div class="section-header">
+            <i class="fas fa-clock"></i>
+            <h2>Duración</h2>
+          </div>
+          <div class="section-content" id="productDuration">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+        <!-- Consideraciones -->
+        <div class="info-section important">
+          <div class="section-header">
+            <i class="fas fa-shield-alt"></i>
+            <h2>Consideraciones Importantes</h2>
+          </div>
+          <div class="section-content" id="productConsiderations">
+            <p>Cargando información...</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </main>
+  
+  <!-- Scripts -->
+  <script type="module" src="js/producto-detalle.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

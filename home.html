@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYDR*GS - Productos</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Barra superior fija COMPLETA -->
+  <header class="fixed-top-bar">
+    <div class="top-bar-container">
+      <!-- Nombre de la página -->
+      <div class="page-title">
+        <i class="fas fa-server title-icon"></i>
+        <h1 class="title-text">MYDR*GS</h1>
+      </div>
+      
+      <!-- Iconos de usuario y carrito -->
+      <div class="top-icons">
+        <!-- Ícono de usuario -->
+        <a href="perfil.html" class="top-icon user-icon" title="Mi Perfil">
+          <i class="fas fa-user-circle"></i>
+          <span class="icon-label">Perfil</span>
+        </a>
+        
+        <!-- Ícono de carrito con contador -->
+        <div class="top-icon cart-icon-container" title="Carrito de Compras">
+          <a href="carrito.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartHeaderCount">0</span>
+          </a>
+          <span class="icon-label">Carrito</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Espacio para la barra fija -->
+  <div class="header-spacer"></div>
+  
+  <!-- Contenido principal -->
+  <main class="products-main">
+    <div class="products-container">
+      <!-- Encabezado de productos CON LÍNEA DIVISORIA -->
+      <div class="products-header">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i class="fas fa-capsules"></i>
+            <span>Productos</span>
+          </h2>
+          <!-- Línea divisoria -->
+          <div class="section-divider"></div>
+        </div>
+      </div>
+      
+      <!-- Grid de productos - 2 columnas -->
+      <div class="products-grid-two-columns" id="productsGrid">
+        <!-- Los productos se cargarán aquí -->
+      </div>
+    </div>
+  </main>
+  
+
+  <!-- Scripts -->
+  <script type="module" src="js/home.js"></script>
+  <script src="js/effects.js"></script>
+  
+  <!-- Template de producto -->
+  <template id="productTemplate">
+    <article class="product-card-professional" data-id="">
+      <div class="product-image-container">
+        <img src="" alt="" class="product-main-image">
+      </div>
+      
+      <div class="product-content-professional">
+        <h3 class="product-name-professional"></h3>
+        <p class="product-subtitle-professional"></p>  
+        <p class="product-description-professional"></p>
+        
+        <div class="product-rating-professional">
+          <div class="stars-container">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <span class="reviews-count"></span>
+        </div>
+        
+        <div class="product-price-professional">
+          <span class="current-price-professional"></span>
+          <span class="original-price-professional"></span>
+          <span class="discount-badge"></span>
+        </div>
+        
+        <div class="quantity-selector">
+          <label>Cantidad:</label>
+          <div class="quantity-controls">
+            <button class="quantity-btn minus-btn" data-id="">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" 
+                   class="quantity-input" 
+                   value="1" 
+                   min="1" 
+                   max="99"
+                   data-id="">
+            <button class="quantity-btn plus-btn" data-id="">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Stock info oculto -->
+        <div class="stock-info" style="display: none;">
+          <div class="stock-bar-container">
+            <div class="stock-progress"></div>
+          </div>
+          <span class="stock-text">
+            <i class="fas fa-box"></i>
+            <span class="stock-available"></span> disponibles
+          </span>
+        </div>
+        
+        <button class="view-details-btn-professional" data-id="">
+          <i class="fas fa-info-circle"></i>
+          <span>Ver detalles</span>
+        </button>
+        
+        <button class="add-to-cart-btn-professional" data-id="">
+          <i class="fas fa-cart-plus"></i>
+          <span>Agregar al carrito</span>
+        </button>
+        
+        <button class="buy-now-btn-professional" data-id="">
+          <i class="fas fa-bolt"></i>
+          <span>Comprar ahora</span>
+        </button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

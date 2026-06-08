@@ -1,0 +1,380 @@
+/* ============================================
+   FORMULARIO - Compatible con tu formulario.js
+   ============================================ */
+
+/* Variables adicionales */
+:root {
+    --input-bg: rgba(18, 18, 31, 0.8);
+    --input-border: rgba(0, 255, 255, 0.3);
+    --input-focus-border: var(--neon-blue);
+    --input-error: var(--error-red);
+    --input-valid: var(--neon-green);
+}
+
+/* Contenedor del formulario */
+.form-container {
+    background: var(--dark-card);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.1),
+        inset 0 0 20px rgba(0, 255, 255, 0.05);
+    animation: formAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Esquinas neón */
+.form-container::before,
+.form-container::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--neon-blue);
+    z-index: 1;
+}
+
+.form-container::before {
+    top: 10px;
+    left: 10px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.form-container::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Títulos */
+.form-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--neon-pink);
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: var(--neon-glow-pink);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.neon-text {
+    color: var(--neon-green);
+    font-weight: 500;
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Grupos de formulario */
+.form-group {
+    margin-bottom: 30px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.form-group.focused {
+    transform: translateY(-2px);
+}
+
+.form-group.error .form-input {
+    border-color: var(--input-error);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+}
+
+.form-group.valid .form-input {
+    border-color: var(--input-valid);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+/* Labels */
+.form-label {
+    display: block;
+    color: var(--neon-blue);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-label i {
+    color: var(--neon-purple);
+    width: 20px;
+    text-align: center;
+}
+
+/* Inputs y Selects */
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: rgba(160, 160, 192, 0.6);
+    font-family: 'Roboto Mono', monospace;
+}
+
+.form-input:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.4),
+        inset 0 0 10px rgba(0, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.6);
+    transform: translateY(-1px);
+}
+
+/* Select personalizado */
+select.form-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2300ffff' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    padding-right: 45px;
+    cursor: pointer;
+}
+
+/* Input date personalizado */
+input[type="date"].form-input {
+    color-scheme: dark;
+}
+
+input[type="date"].form-input::-webkit-calendar-picker-indicator {
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(170deg);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* Hint text */
+.input-hint {
+    display: block;
+    color: var(--neon-purple);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Botón de envío */
+.form-button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.1) 0%,
+        rgba(157, 0, 255, 0.1) 100%);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.form-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent,
+        rgba(0, 255, 255, 0.2),
+        transparent);
+    transition: left 0.6s ease;
+}
+
+.form-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.2) 0%,
+        rgba(157, 0, 255, 0.2) 100%);
+    border-color: var(--neon-blue);
+    box-shadow: 
+        0 0 25px rgba(0, 255, 255, 0.4),
+        0 5px 15px rgba(157, 0, 255, 0.3);
+    transform: translateY(-3px);
+    letter-spacing: 3px;
+}
+
+.form-button:hover:not(:disabled)::before {
+    left: 100%;
+}
+
+.form-button:active:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.form-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(100, 100, 100, 0.1);
+}
+
+/* Mensajes de estado */
+.status-message {
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 25px;
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    display: none;
+    animation: messageAppear 0.3s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-message.success {
+    display: block;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid var(--success-green);
+    color: var(--success-green);
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.status-message.error {
+    display: block;
+    background: rgba(255, 0, 85, 0.1);
+    border: 1px solid var(--error-red);
+    color: var(--error-red);
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+}
+
+.status-message.loading {
+    display: block;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Líneas de datos animadas */
+.data-line {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(0, 255, 255, 0.1);
+    animation: data-flow 3s linear infinite;
+}
+
+.data-line:nth-child(1) { top: 25%; animation-delay: 0s; }
+.data-line:nth-child(2) { top: 50%; animation-delay: 1s; }
+.data-line:nth-child(3) { top: 75%; animation-delay: 2s; }
+
+@keyframes data-flow {
+    0% { 
+        left: -100%; 
+        opacity: 0; 
+    }
+    10% { 
+        opacity: 0.3; 
+    }
+    90% { 
+        opacity: 0.3; 
+    }
+    100% { 
+        left: 100%; 
+        opacity: 0; 
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 30px 20px;
+        margin: 30px auto;
+        max-width: 90%;
+    }
+    
+    .form-title {
+        font-size: 1.7rem;
+    }
+    
+    .form-input {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+    
+    .form-button {
+        padding: 16px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 25px 15px;
+        margin: 20px auto;
+    }
+    
+    .form-title {
+        font-size: 1.5rem;
+    }
+    
+    .form-label {
+        font-size: 0.85rem;
+    }
+    
+    .input-hint {
+        font-size: 0.75rem;
+    }
+}

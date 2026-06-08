@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDr*gs</title>
+  
+  <!-- Enlace al archivo CSS externo -->
+  <link rel="stylesheet" href="styles/index.css">
+  
+  <!-- Fuentes e iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="login-card">
+      <div class="logo-container">
+        <div class="logo">
+            <i class="fas fa-fire logo-icon"></i>
+          <span>MyDr*gs</span>
+        </div>
+      </div>
+      
+      <h1 class="welcome-text">Bienvenido</h1>
+      <p class="subtitle">Autenticación segura requerida. Inicia sesión para acceder.</p>
+      
+      <button class="google-btn" onclick="loginGoogle()">
+        <div class="google-icon">
+          <i class="fab fa-google"></i>
+        </div>
+        <span>ACCEDER CON GOOGLE</span>
+      </button>
+      <p id="mensaje">[SISTEMA] Recuerda: la privacidad es una ilusión. Actúa como si te vigilaran.</p>
+      
+      <div class="terminal-line">
+        <span class="terminal-prompt">$</span>
+        <span class="terminal-text">Sistema de autenticación activo...</span>
+        <span class="terminal-cursor">█</span>
+      </div>
+      
+      <div class="image-container">
+        <img src="LSD recolorfinal.png" alt="Imagen decorativa" class="feature-image">
+        <div class="image-overlay">
+          
+            
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-home-alt"></i>
+        </div>
+        <h3>Tu Hogar, Tu Cuartel General</h3>
+        <p>"Accede a toda la operación sin moverte de tu sofá. La logística perfecta empieza aquí."</p>
+      </div>
+      
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-globe-americas"></i>
+        </div>
+        <h3>Acceso Universal</h3>
+        <p>"Desde cualquier dispositivo, en cualquier lugar. La operación nunca se detiene."</p>
+      </div>
+      
+      <div class="feature">
+        <div class="feature-icon">
+          <i class="fas fa-laptop-house"></i>
+        </div>
+        <h3>Tu Salón es la Nueva Oficina</h3>
+        <p>"La revolución digital no necesita una sede. Solo una pantalla y una idea. Te damos la pantalla."</p>
+      </div>
+    </div>
+    
+    <footer>
+      <p class="footer-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        El sistema siempre está observando. Elige bien tu siguiente movimiento.
+        <i class="fas fa-exclamation-triangle"></i>
+      </p>
+      <p>Al iniciar sesión, aceptas nuestros <a href="#">Protocolos de Seguridad</a> y <a href="#">Acuerdo de Confidencialidad</a>.</p>
+      <p class="copyright">© 2026 MyDr*gs Network. Todos los sistemas operativos.</p>
+    </footer>
+  </div>
+
+  <!-- Efectos visuales -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Scripts -->
+  <script type="module">
+    import { auth } from "./auth.js";
+    import { GoogleAuthProvider, signInWithPopup } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { doc, getDoc } 
+    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { db } from "./auth.js";
+
+    const provider = new GoogleAuthProvider();
+
+    window.loginGoogle = async () => {
+      try {
+        const mensajeElement = document.getElementById('mensaje');
+        mensajeElement.textContent = ">>> Iniciando protocolo de autenticación...";
+        mensajeElement.className = "loading";
+        
+        // Login con Google
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+        
+        mensajeElement.textContent = ">>> ¡ACCESO CONCEDIDO! Verificando perfil...";
+        mensajeElement.className = "success-message";
+        
+        // Verificar si el usuario ya tiene perfil completo en Firestore
+        const userDoc = await getDoc(doc(db, "usuarios", user.uid));
+        
+        // Pequeña pausa para que el usuario vea el mensaje
+        setTimeout(() => {
+          if (userDoc.exists() && userDoc.data().perfil_completo === true) {
+            // Si YA tiene perfil completo → ir directamente a home.html
+            window.location.href = "home.html";
+          } else {
+            // Si NO tiene perfil completo → ir a formulario.html
+            window.location.href = "formulario.html";
+          }
+        }, 1500);
+        
+      } catch (error) {
+        const mensajeElement = document.getElementById('mensaje');
+        mensajeElement.textContent = `>>> ERROR: ${error.message}`;
+        mensajeElement.className = "error-message";
+        console.error("Error de autenticación:", error);
+      }
+    };
+  </script>
+
+  <script src="js/effects.js"></script>
+</body>
+</html>

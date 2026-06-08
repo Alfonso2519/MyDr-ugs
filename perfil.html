@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYDR*GS - Mi Perfil</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/perfil.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+<!-- Barra superior IDÉNTICA a home -->
+<header class="fixed-top-bar">
+    <div class="top-bar-container">
+      <!-- Nombre que lleva a home - MANTENER IGUAL -->
+      <div class="page-title">
+        <a href="home.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+          <i class="fas fa-server title-icon"></i>
+          <h1 class="title-text">MYDR*GS</h1>
+        </a>
+      </div>
+      
+      <!-- Iconos EXACTAMENTE igual que en home.html -->
+      <div class="top-icons">
+        <!-- Ícono de usuario (perfil) - Mismo que home pero activo -->
+        <a href="perfil.html" class="top-icon user-icon active" title="Mi Perfil">
+          <i class="fas fa-user-circle"></i>
+          <span class="icon-label">Perfil</span>
+        </a>
+        
+        <!-- Ícono de carrito - EXACTA COPIA de home.html -->
+        <div class="top-icon cart-icon-container" title="Carrito de Compras">
+          <a href="carrito.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartHeaderCount">0</span>
+          </a>
+          <span class="icon-label">Carrito</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Espacio para la barra fija -->
+  <div class="header-spacer"></div>
+  
+  <!-- Contenido principal SIMPLE -->
+  <main class="profile-main">
+    <div class="profile-container">
+      <!-- Encabezado simple -->
+      <div class="profile-header">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i class="fas fa-user-shield"></i>
+            <span>Mi Perfil</span>
+          </h2>
+          <div class="section-divider"></div>
+        </div>
+      </div>
+      
+      <!-- Tarjeta única con toda la información -->
+      <div class="profile-card-simple">
+        <!-- Avatar y nombre -->
+        <div class="profile-basic-info">
+          <div class="avatar-simple">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <div class="user-basic-info">
+            <h3 class="username-simple" id="profileUsername">Usuario</h3>
+            <p class="user-email-simple" id="profileEmail">email@ejemplo.com</p>
+            <div class="user-status">
+              <span class="status-dot-simple active"></span>
+              <span class="status-text-simple">Conectado</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Información de la cuenta -->
+        <div class="account-info-section">
+          <h4 class="section-subtitle">
+            <i class="fas fa-info-circle"></i>
+            Información de la cuenta
+          </h4>
+          
+          <div class="info-grid-simple">
+            <div class="info-row">
+              <span class="info-label">Miembro desde:</span>
+              <span class="info-value" id="memberSince">Cargando...</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="info-label">Último acceso:</span>
+              <span class="info-value" id="lastLogin">Cargando...</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="info-label">Pedidos totales:</span>
+              <span class="info-value" id="totalOrders">0</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="info-label">Estado:</span>
+              <span class="info-value status-active">
+                <i class="fas fa-check-circle"></i>
+                Activo
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Datos del formulario -->
+        <div class="form-data-section">
+          <h4 class="section-subtitle">
+            <i class="fas fa-id-card"></i>
+            Mis datos
+          </h4>
+          
+          <div class="form-data-grid">
+            <div class="data-row">
+              <span class="data-label">Nombre completo:</span>
+              <span class="data-value" id="userFullName">No especificado</span>
+            </div>
+            
+            <div class="data-row">
+              <span class="data-label">Teléfono:</span>
+              <span class="data-value" id="userPhone">No especificado</span>
+            </div>
+            
+            <div class="data-row">
+              <span class="data-label">Dirección:</span>
+              <span class="data-value" id="userAddress">No especificado</span>
+            </div>
+            
+            <div class="data-row">
+              <span class="data-label">Ciudad:</span>
+              <span class="data-value" id="userCity">No especificado</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Botón para editar -->
+        <div class="profile-actions-simple">
+          <button class="edit-profile-btn" id="editProfileBtn">
+            <i class="fas fa-user-edit"></i>
+            Editar información
+          </button>
+          
+          <button class="logout-btn-simple" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+
+  
+  <!-- Modal simple para editar -->
+  <div class="modal-simple" id="editModal">
+    <div class="modal-content-simple">
+      <div class="modal-header-simple">
+        <h3><i class="fas fa-user-edit"></i> Editar información</h3>
+        <button class="modal-close-simple">&times;</button>
+      </div>
+      <div class="modal-body-simple">
+        <form id="editFormSimple">
+          <div class="form-group-simple">
+            <label for="editFullName">
+              <i class="fas fa-user"></i> Nombre completo
+            </label>
+            <input type="text" id="editFullName" placeholder="Tu nombre completo">
+          </div>
+          
+          <div class="form-group-simple">
+            <label for="editPhone">
+              <i class="fas fa-phone"></i> Teléfono
+            </label>
+            <input type="tel" id="editPhone" placeholder="+52 123 456 7890">
+          </div>
+          
+          <div class="form-group-simple">
+            <label for="editAddress">
+              <i class="fas fa-map-marker-alt"></i> Dirección
+            </label>
+            <input type="text" id="editAddress" placeholder="Tu dirección">
+          </div>
+          
+          <div class="form-group-simple">
+            <label for="editCity">
+              <i class="fas fa-city"></i> Ciudad
+            </label>
+            <input type="text" id="editCity" placeholder="Tu ciudad">
+          </div>
+          
+          <div class="form-buttons-simple">
+            <button type="button" class="btn-cancel-simple">Cancelar</button>
+            <button type="submit" class="btn-save-simple">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts -->
+  <script type="module" src="js/perfil.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

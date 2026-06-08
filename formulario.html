@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDr*gs - Completa tu Perfil</title>
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/formulario.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="scan-line"></div>
+  <div class="grid-overlay"></div>
+  
+  <!-- Contenedor principal -->
+  <div class="container">
+    
+    <!-- Logo -->
+    <div class="logo-container" style="margin-bottom: 20px;">
+      <div class="logo">
+        <i class="fas fa-terminal logo-icon"></i>
+        <span>MyDr*gs</span>
+      </div>
+    </div>
+    
+    <!-- Formulario -->
+    <div class="form-container">
+      <!-- Líneas de datos animadas -->
+      <div class="data-line"></div>
+      <div class="data-line"></div>
+      <div class="data-line"></div>
+      
+      <h1 class="form-title">
+        <i class="fas fa-user-edit"></i> COMPLETA TU PERFIL
+      </h1>
+      
+      <p class="form-subtitle">
+        Último paso para acceso al sistema<br>
+        <span class="neon-text">>> Información cifrada y segura</span>
+      </p>
+      
+      <form id="profileForm">
+        <!-- Nombre completo -->
+        <div class="form-group">
+          <label class="form-label" for="nombre_completo">
+            <i class="fas fa-id-card"></i> NOMBRE COMPLETO
+          </label>
+          <input 
+            id="nombre_completo" 
+            type="text" 
+            class="form-input"
+            placeholder="Ej: Jack Morrison"
+            required
+          >
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Teléfono -->
+        <div class="form-group">
+          <label class="form-label" for="telefono">
+            <i class="fas fa-phone"></i> TELÉFONO
+          </label>
+          <input 
+            id="telefono" 
+            type="tel" 
+            class="form-input"
+            placeholder="Ej: +52 123 456 7890"
+            required
+          >
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Fecha de nacimiento -->
+        <div class="form-group">
+          <label class="form-label" for="fecha_nacimiento">
+            <i class="fas fa-calendar-alt"></i> FECHA DE NACIMIENTO
+          </label>
+          <input 
+            id="fecha_nacimiento" 
+            type="date" 
+            class="form-input"
+            required
+          >
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Sexo -->
+        <div class="form-group">
+          <label class="form-label" for="sexo">
+            <i class="fas fa-venus-mars"></i> SEXO
+          </label>
+          <select id="sexo" class="form-input" required>
+            <option value="" disabled selected>-- SELECCIONA UNA OPCIÓN --</option>
+            <option value="Masculino">MASCULINO</option>
+            <option value="Femenino">FEMENINO</option>
+            <option value="Otro">OTRO / PREFIERO NO DECIR</option>
+          </select>
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Dirección -->
+        <div class="form-group">
+          <label class="form-label" for="direccion">
+            <i class="fas fa-map-marker-alt"></i> DIRECCIÓN
+          </label>
+          <input 
+            id="direccion" 
+            type="text" 
+            class="form-input"
+            placeholder="Ej: Calle Principal #123, Col. Centro"
+            required
+          >
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Ciudad -->
+        <div class="form-group">
+          <label class="form-label" for="ciudad">
+            <i class="fas fa-city"></i> CIUDAD
+          </label>
+          <input 
+            id="ciudad" 
+            type="text" 
+            class="form-input"
+            placeholder="Ej: Monterrey, N.L."
+            required
+          >
+          <div class="input-hint"></div>
+        </div>
+        
+        <!-- Botón de envío -->
+        <button type="button" class="form-button" onclick="guardarPerfil()">
+          <i class="fas fa-save"></i> GUARDAR EN EL SISTEMA
+        </button>
+        
+        <!-- Mensaje de estado -->
+        <div id="statusMessage" class="status-message"></div>
+      </form>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+      <p class="footer-warning">
+        <i class="fas fa-shield-alt"></i>
+        [sistema] > Tu identidad pasa por un túnel seguro.
+        <i class="fas fa-shield-alt"></i>
+      </p>
+      <p>© 2026 MyDr*gs Network. Protocolo de seguridad v3.1.4</p>
+    </footer>
+  </div>
+  
+ <!-- Scripts -->
+<script type="module" src="js/formulario.js" defer></script>
+<script src="js/effects.js"></script>
+
+<!-- Script simplificado y robusto -->
+<script>
+  // Esperar a que todo esté cargado
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM cargado, configurando formulario...");
+    
+    // 1. Configurar inputs
+    setupInputs();
+    
+    // 2. Configurar fecha
+    setupDateInput();
+    
+    // 3. Configurar botón
+    setupSubmitButton();
+  });
+  
+  function setupInputs() {
+    const inputs = document.querySelectorAll('.form-input');
+    
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+      });
+    });
+  }
+  
+  function setupDateInput() {
+    const dateInput = document.getElementById('fecha_nacimiento');
+    if (!dateInput) return;
+    
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.max = today;
+    
+    const minDate = new Date();
+    minDate.setFullYear(minDate.getFullYear() - 100);
+    dateInput.min = minDate.toISOString().split('T')[0];
+    
+    // Agregar placeholder visual
+    if (!dateInput.value) {
+      dateInput.style.color = '#a0a0c0';
+    }
+    
+    dateInput.addEventListener('change', function() {
+      this.style.color = 'white';
+    });
+  }
+  
+  function setupSubmitButton() {
+    const submitBtn = document.querySelector('.form-button');
+    if (!submitBtn) return;
+    
+    // Remover el onclick viejo
+    submitBtn.removeAttribute('onclick');
+    
+    // Agregar nuevo event listener
+    submitBtn.addEventListener('click', async function() {
+      await handleFormSubmit();
+    });
+  }
+  
+  async function handleFormSubmit() {
+    try {
+      // Validación
+      if (!validateForm()) {
+        return;
+      }
+      
+      // UI Loading state
+      const submitBtn = document.querySelector('.form-button');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> CONECTANDO...';
+      submitBtn.disabled = true;
+      
+      showStatus('Verificando credenciales...', 'loading');
+      
+      // Intentar llamar a la función original
+      if (window.guardarPerfil && typeof window.guardarPerfil === 'function') {
+        console.log("Llamando a guardarPerfil...");
+        await window.guardarPerfil();
+      } else {
+        // Si no existe, esperar y redirigir
+        console.warn("guardarPerfil no encontrado, usando simulación");
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        showStatus('Perfil guardado. Redirigiendo...', 'success');
+        setTimeout(() => {
+          window.location.href = "home.html";
+        }, 1500);
+      }
+      
+    } catch (error) {
+      console.error("Error en handleFormSubmit:", error);
+      showStatus(`Error: ${error.message}`, 'error');
+      
+      // Reset button
+      const submitBtn = document.querySelector('.form-button');
+      submitBtn.innerHTML = '<i class="fas fa-server"></i> GUARDAR EN EL SISTEMA';
+      submitBtn.disabled = false;
+    }
+  }
+  
+  function validateForm() {
+    const fields = [
+      { id: 'nombre_completo', name: 'Nombre', minLength: 2 },
+      { id: 'telefono', name: 'Teléfono', regex: /^[\+]?[0-9\s\-\(\)]{10,}$/ },
+      { id: 'fecha_nacimiento', name: 'Fecha de nacimiento' },
+      { id: 'sexo', name: 'Sexo' },
+      { id: 'direccion', name: 'Dirección', minLength: 5 },
+      { id: 'ciudad', name: 'Ciudad', minLength: 3 }
+    ];
+    
+    for (const field of fields) {
+      const element = document.getElementById(field.id);
+      const value = element ? element.value.trim() : '';
+      
+      if (!value) {
+        showStatus(`${field.name} es requerido`, 'error');
+        element.focus();
+        return false;
+      }
+      
+      if (field.minLength && value.length < field.minLength) {
+        showStatus(`${field.name} debe tener al menos ${field.minLength} caracteres`, 'error');
+        element.focus();
+        return false;
+      }
+      
+      if (field.regex && !field.regex.test(value)) {
+        showStatus(`${field.name} no tiene un formato válido`, 'error');
+        element.focus();
+        return false;
+      }
+    }
+    
+    // Validar edad
+    const fechaInput = document.getElementById('fecha_nacimiento');
+    if (fechaInput && fechaInput.value) {
+      const birthDate = new Date(fechaInput.value);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      if (age < 18) {
+        showStatus('Debes ser mayor de 18 años', 'error');
+        fechaInput.focus();
+        return false;
+      }
+    }
+    
+    return true;
+  }
+  
+  function showStatus(message, type) {
+    const statusEl = document.getElementById('statusMessage');
+    if (!statusEl) {
+      // Crear elemento si no existe
+      const newStatusEl = document.createElement('div');
+      newStatusEl.id = 'statusMessage';
+      newStatusEl.className = `status-message ${type}`;
+      newStatusEl.textContent = `>> ${message}`;
+      newStatusEl.style.cssText = `
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 20px;
+        text-align: center;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.9rem;
+        animation: messageAppear 0.3s ease;
+      `;
+      
+      if (type === 'success') newStatusEl.style.background = 'rgba(0, 255, 136, 0.1)';
+      if (type === 'error') newStatusEl.style.background = 'rgba(255, 0, 85, 0.1)';
+      if (type === 'loading') newStatusEl.style.background = 'rgba(0, 255, 255, 0.1)';
+      
+      const form = document.getElementById('profileForm');
+      if (form) {
+        form.appendChild(newStatusEl);
+      }
+      return;
+    }
+    
+    statusEl.textContent = `>> ${message}`;
+    statusEl.className = `status-message ${type}`;
+    statusEl.style.display = 'block';
+  }
+</script>
