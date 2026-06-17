@@ -9,15 +9,7 @@ import {
   doc,
   getDoc
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDcB1VoeWfVcv01WGyBBF9dovc58xqCiEU",
-  authDomain: "loginsacbe2.firebaseapp.com",
-  projectId: "loginsacbe2",
-  storageBucket: "loginsacbe2.appspot.com", // Agregado para compatibilidad
-  messagingSenderId: "tu-messaging-sender-id", // Opcional
-  appId: "tu-app-id" // Opcional
-};
+import { firebaseConfig } from "./firebase-config.js";
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
